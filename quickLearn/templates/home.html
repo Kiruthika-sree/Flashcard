@@ -1,0 +1,165 @@
+{% extends "base.html" %} {% load static %}
+{% block title %}QuickLearn — Home{% endblock %}
+
+{% block content %}
+<!-- ===== NAVBAR ===== -->
+<header class="navbar">
+  <div class="nav-container">
+    <div class="nav-left">
+      <a href="{% url 'home' %}" style="text-decoration: none;"><span class="logo-text">QuickLearn</span></a>
+    </div>
+
+    <nav class="nav-center">
+      <a href="{% url 'home' %}"><b>Home</b></a>
+      <a href="{% url 'flashcards' %}" class="auth-required"><b>AI Flashcards</b></a>
+      <a href="{% url 'quizzes' %}" class="auth-required"><b>AI Quiz</b></a>
+    </nav>
+
+    <div class="nav-right">
+      {% if user.is_authenticated %}
+        <a href="{% url 'profile' %}" class="login"><i class="fas fa-user-circle"></i> {{ user.first_name }}</a>
+        <a href="{% url 'logout' %}" class="login">Logout</a>
+      {% else %}
+        <a href="{% url 'login' %}" class="login">Login</a>
+        <a href="{% url 'signup' %}" class="signup">Sign Up <i class="fas fa-arrow-right" style="margin-left:6px;font-size:12px;"></i></a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="heroh">
+  <div class="heroh-content">
+    <h1>
+      Experience a new way of learning<br />
+      with the power of <span class="gradient-text">AI</span>
+    </h1>
+    <p>For students, teachers and professionals — generate flashcards, quizzes and summaries in seconds.</p>
+    <div class="heroh-buttons">
+      <a href="{% url 'flashcards' %}" class="heroh-btn-link auth-required">
+        <button class="heroh-btn"><i class="fas fa-bolt" style="margin-right:8px;"></i>AI Flashcards</button>
+      </a>
+      <a href="{% url 'quizzes' %}" class="heroh-btn-link auth-required">
+        <button class="heroh-btn outline"><i class="fas fa-brain" style="margin-right:8px;"></i>AI Quizzes</button>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="features">
+  <div class="features-container">
+    <div class="feature-card reveal-on-scroll">
+      <div class="icon purple">📝</div>
+      <h3>Create Resources</h3>
+      <p>
+        Enhance your study or professional development by quickly generating
+        tailored flashcards, quizzes, and summaries using our AI-powered tools.
+        Transform your notes into interactive resources in just a few clicks.
+      </p>
+    </div>
+
+    <div class="feature-card reveal-on-scroll">
+      <div class="icon orange">📄</div>
+      <h3>Practice & Master</h3>
+      <p>
+        Strengthen your understanding with in-depth explanations and tailored
+        content. Whether exploring new concepts or refining your knowledge, our
+        platform adapts to ensure continuous growth and success.
+      </p>
+    </div>
+
+    <div class="feature-card reveal-on-scroll">
+      <div class="icon pink">🤝</div>
+      <h3>Study & Collaborate</h3>
+      <p>
+        Easily share your generated content with peers or instructors. Send
+        quizzes, notes, and flashcards to enhance group study sessions or share
+        your insights with others.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AI FLASHCARD TOOL ===== -->
+<section class="tool-section reveal-on-scroll">
+  <div class="tool-wrapper">
+    <div class="tool-text">
+      <h2>AI Flashcard Generator</h2>
+      <p>
+        Save hours by instantly generating flashcards with AI-powered tools that
+        help you efficiently test and strengthen your knowledge.
+      </p>
+      <a href="{% url 'flashcards' %}" class="hero-btn-link auth-required">
+        <button class="primary-btn"><i class="fas fa-rocket" style="margin-right:8px;"></i>Get Started</button>
+      </a>
+    </div>
+    <div class="tool-image">
+      <img src="/static/images/home1.png" alt="AI Flashcard Preview" />
+    </div>
+  </div>
+</section>
+
+<!-- ===== AI QUIZ TOOL ===== -->
+<section class="tool-section reveal-on-scroll">
+  <div class="tool-wrapper reverse">
+    <div class="tool-image">
+      <img src="/static/images/Home-2.png" alt="AI Quiz Generator Preview" />
+    </div>
+    <div class="tool-text">
+      <h2>AI Quiz Generator</h2>
+      <p>
+        Effortlessly create quizzes with AI that understand your material and
+        evaluates answers to enhance both learning and teaching experiences.
+      </p>
+      <a href="{% url 'quizzes' %}" class="hero-btn-link auth-required">
+        <button class="primary-btn"><i class="fas fa-play" style="margin-right:8px;"></i>Get Started</button>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>INFORMATION</h4>
+          <a href="#">Our Plans</a>
+          <a href="#">Help Center</a>
+          <a href="#">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>LEGAL</h4>
+          <a href="#">Terms of Use</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="footer-logo">
+        <span class="footer-name">QuickLearn</span>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <span>© 2026 QuickLearn. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const isAuthenticated = "{{ user.is_authenticated|yesno:'true,false' }}" === "true";
+    const authLinks = document.querySelectorAll(".auth-required");
+    authLinks.forEach(link => {
+      link.addEventListener("click", function(e) {
+        if (!isAuthenticated) {
+          e.preventDefault();
+          alert("Please login first to generate flashcards and quizzes.");
+          window.location.href = "{% url 'login' %}";
+        }
+      });
+    });
+  });
+</script>
+{% endblock %}

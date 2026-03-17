@@ -1,0 +1,213 @@
+/* ============================================================
+   LOGIN / SIGNUP / AUTH PAGES — GLASSMORPHISM THEME
+   ============================================================ */
+
+body.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container,
+.card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  width: 400px;
+  padding: 40px 36px;
+  border-radius: 24px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+  margin: 80px auto;
+  position: relative;
+  overflow: hidden;
+  animation: authFadeIn 0.7s ease;
+}
+
+/* Animated top border glow */
+.container::before,
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #00d4ff, #7c3aed, #ff006e);
+  background-size: 200% 100%;
+  animation: gradientSlide 4s ease infinite;
+}
+
+@keyframes gradientSlide {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes authFadeIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.container h2,
+.card h2 {
+  font-family: 'Outfit', sans-serif;
+  text-align: center;
+  margin-bottom: 28px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #f0f0f5;
+  background: linear-gradient(135deg, #00d4ff, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Form labels */
+.container label,
+.card label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 6px;
+  margin-top: 14px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Inputs */
+.container input[type="email"],
+.container input[type="password"],
+.container input[type="text"],
+.card input[type="email"],
+.card input[type="password"],
+.card input[type="text"],
+.card input {
+  width: 100%;
+  padding: 14px 16px;
+  margin: 4px 0 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f0f0f5;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.container input::placeholder,
+.card input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.container input:focus,
+.card input:focus {
+  border-color: #00d4ff;
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1),
+              0 0 20px rgba(0, 212, 255, 0.08);
+  background: rgba(0, 212, 255, 0.03);
+}
+
+/* Submit buttons */
+.container button[type="submit"],
+.card button[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  background: linear-gradient(135deg, #00d4ff, #7c3aed);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.container button[type="submit"]:hover,
+.card button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 212, 255, 0.35);
+}
+
+/* Ripple effect on button click */
+.container button[type="submit"]::after,
+.card button[type="submit"]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.3), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.container button[type="submit"]:active::after,
+.card button[type="submit"]:active::after {
+  opacity: 1;
+}
+
+/* Links */
+.link {
+  display: block;
+  text-align: center;
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.link:hover {
+  color: #00d4ff;
+}
+
+/* Error messages */
+.error {
+  text-align: center;
+  color: #ff006e;
+  font-size: 14px;
+  margin-top: 8px;
+  padding: 8px;
+  background: rgba(255, 0, 110, 0.08);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 0, 110, 0.2);
+}
+
+/* Success / info messages */
+.msg {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 14px;
+  color: #39ff14;
+  padding: 8px;
+  background: rgba(57, 255, 20, 0.06);
+  border-radius: 8px;
+}
+
+/* Auth page paragraph */
+.card .a,
+.card p.a {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+  margin-top: 16px;
+  background: transparent;
+}
+
+.card .a a,
+.card p.a a {
+  color: #00d4ff;
+  text-decoration: none;
+}
+
+.card .a a:hover,
+.card p.a a:hover {
+  text-decoration: underline;
+}

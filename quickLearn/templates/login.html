@@ -1,0 +1,31 @@
+{% extends "base.html" %} {% load static %}
+{% block title %}Login — QuickLearn{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}" />
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h2><i class="fas fa-sign-in-alt" style="margin-right:10px;"></i>Welcome Back</h2>
+
+  <form method="POST">
+    {% csrf_token %}
+
+    <label>Email Address</label>
+    <input type="email" name="email" placeholder="Enter your email" required />
+
+    <label>Password</label>
+    <input type="password" name="password" placeholder="Enter your password" required />
+
+    {% if error %}
+    <p class="error"><i class="fas fa-exclamation-circle" style="margin-right:6px;"></i>{{ error }}</p>
+    {% endif %}
+
+    <button type="submit">Login</button>
+  </form>
+
+  <a class="link" href="{% url 'forgot_password' %}">Forgot your password?</a>
+  <a class="link" href="{% url 'signup' %}">Don't have an account? <strong style="color:#00d4ff;">Sign up</strong></a>
+</div>
+{% endblock %}

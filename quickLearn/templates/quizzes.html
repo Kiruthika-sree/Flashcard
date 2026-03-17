@@ -1,0 +1,325 @@
+{% extends "base.html" %} {% load static %}
+{% block title %}AI Quiz Generator — QuickLearn{% endblock %}
+
+{% block content %}
+<!-- OPTIONS OVERLAY -->
+<div class="options-overlay" id="optionsOverlay">
+  <div class="options-modal">
+    <div class="options-header">
+      <h2><i class="fas fa-sliders-h" style="margin-right:10px;"></i>Options</h2>
+      <button class="close-btn" id="closeOptions">✕</button>
+    </div>
+    <div class="options-content">
+      <label>Quiz Type</label>
+      <select>
+        <option>Standard MCQ</option>
+        <option>Fill-in-the-blank</option>
+      </select>
+
+      <label>Language</label>
+      <select>
+        <option value="auto">Auto Detect</option>
+        <option>English</option>
+        <option>Hindi</option>
+        <option>Tamil</option>
+      </select>
+
+      <label>Max Questions</label>
+      <select>
+        <option>Auto</option>
+        <option>5</option>
+        <option>10</option>
+        <option>20</option>
+      </select>
+
+      <div class="radio-group">
+        <p>Difficulty</p>
+        <label><input type="radio" name="difficulty" checked /> Easy</label>
+        <label><input type="radio" name="difficulty" /> Medium</label>
+        <label><input type="radio" name="difficulty" /> Hard</label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar">
+  <div class="nav-container">
+    <div class="nav-left">
+      <a href="{% url 'home' %}" style="text-decoration: none;"><span class="logo-text">QuickLearn</span></a>
+    </div>
+    <nav class="nav-center">
+      <a href="{% url 'home' %}"><b>Home</b></a>
+      <a href="{% url 'flashcards' %}"><b>AI Flashcards</b></a>
+      <a href="{% url 'quizzes' %}"><b>AI Quiz</b></a>
+    </nav>
+    <div class="nav-right">
+      {% if user.is_authenticated %}
+        <a href="{% url 'profile' %}" class="login"><i class="fas fa-user-circle"></i> {{ user.first_name }}</a>
+        <a href="{% url 'logout' %}" class="login">Logout</a>
+      {% else %}
+        <a href="{% url 'login' %}" class="login">Login</a>
+        <a href="{% url 'signup' %}" class="signup">Sign Up <i class="fas fa-arrow-right" style="margin-left:6px;font-size:12px;"></i></a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero1-container" style="animation: fadeInUp 0.8s ease;">
+    <div class="hero1-text">
+      <h1>Triple your productivity with the <span style="background: linear-gradient(135deg, #00d4ff, #7c3aed); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AI Quiz Generator</span></h1>
+      <p>
+        QuickLearn's Quiz Maker uses AI to create questions suitable for tests,
+        exams or general practice. Transform notes, textbooks, PDFs or
+        PowerPoints into a comprehensive quiz in seconds.
+      </p>
+    </div>
+
+    <div class="hero1-grid">
+      <div class="ai-step-card reveal-on-scroll">
+        <div class="card-header">
+          <span class="card-icon-brain">🧠</span>
+          <h2>AI at Every Step</h2>
+        </div>
+        <p>
+          QuickLearn's AI supports you every step of the way, creating quizzes,
+          editing questions, and assessing answers to keep your work simple and efficient.
+        </p>
+        <div class="ai-card-image-placeholder">
+          <img src="/static/images/quiz.jpeg" style="width:100%; height:100%; object-fit:cover; border-radius: inherit;" />
+        </div>
+      </div>
+
+      <div class="feature1-cards-right">
+        <div class="feature-card1 reveal-on-scroll">
+          <div class="card-title">
+            <span class="card-icon icon-zap">⚡</span>
+            Lightning Fast
+          </div>
+          <p>
+            Accelerate your workflow with AI-powered tools that boost efficiency
+            and turn hours of work into minutes.
+          </p>
+        </div>
+
+        <div class="feature-card1 reveal-on-scroll">
+          <div class="card-title">
+            <span class="card-icon icon-rocket">🚀</span>
+            Features for Everyone
+          </div>
+          <p>
+            Whether you're a student, educator, or professional, QuickLearn
+            offers hundreds of features to suit every workflow.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero2 reveal-on-scroll">
+    <p>
+      Creating printable flashcards has never been easier. Choose single-sided
+      for a quick cut and stick approach or go with double-sided, which comes
+      auto-aligned for your convenience.
+    </p>
+    <h2>Works in over 50+ languages</h2>
+  </section>
+
+  <!-- ===== INPUT SECTION ===== -->
+  <section class="revisely-section">
+    <div class="revisely-wrapper reveal-on-scroll">
+      <p class="revisely-info">
+        Try it out by uploading a screenshot, photo, or entering your
+        <strong>text content below. It even works with handwritten content.</strong>
+      </p>
+
+      <div class="revisely-header">
+        <div class="revisely-tabs">
+          <div class="tab-indicator"></div>
+          <button type="button" class="tab active" data-tab="text">Text</button>
+          <button type="button" class="tab" data-tab="document">Document</button>
+        </div>
+      </div>
+
+      <form id="quizForm" enctype="multipart/form-data">
+        <div class="tab-content">
+          <div class="tab-panel active" data-panel="text" id="quizContainer">
+            <textarea
+              id="inputText"
+              name="text"
+              class="revisely-textarea"
+              placeholder="✨ Paste your notes, study material, or any content here..."
+            ></textarea>
+          </div>
+
+          <div class="tab-panel" data-panel="document">
+            <div class="upload-box dashed" id="uploadBox">
+              <input type="file" id="documentFile" name="document" accept=".pdf,.doc,.docx,.ppt,.pptx" />
+              <i class="fas fa-cloud-upload-alt" style="font-size:42px; color:rgba(0,212,255,0.4); margin-bottom:12px;"></i>
+              <p style="color:var(--text-secondary); font-size:15px;">Drop a document here or <span style="color:#00d4ff; cursor:pointer;">browse</span></p>
+              <p style="font-size:12px; color:rgba(255,255,255,0.3); margin-top:4px;">PDF, Word, PPT supported</p>
+            </div>
+            <!-- File preview (hidden by default) -->
+            <div class="file-preview" id="filePreview" style="display:none;">
+              <div class="file-info">
+                <i class="fas fa-file-alt file-icon"></i>
+                <div class="file-details">
+                  <span class="file-name" id="fileName"></span>
+                  <span class="file-size" id="fileSize"></span>
+                </div>
+              </div>
+              <button type="button" class="file-remove" id="removeFile">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="generate-btn-container">
+          <button type="button" id="generateBtn" class="generate-btn">
+            <i class="fas fa-brain" style="margin-right:8px;"></i>Generate Quiz
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Loading Overlay -->
+  <div id="overlay" class="overlay">
+    <div class="popup">
+      <h2>Generating</h2>
+      <div class="loader"></div>
+      <p>Your quiz is being created...</p>
+    </div>
+  </div>
+
+  <!-- Hidden CSRF token -->
+  <form id="csrfForm" style="display: none">{% csrf_token %}</form>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const generateBtn = document.getElementById("generateBtn");
+      const form = document.getElementById("quizForm");
+      const overlay = document.getElementById("overlay");
+      const fileInput = document.getElementById("documentFile");
+      const uploadBox = document.getElementById("uploadBox");
+      const filePreview = document.getElementById("filePreview");
+      const fileNameEl = document.getElementById("fileName");
+      const fileSizeEl = document.getElementById("fileSize");
+      const removeFile = document.getElementById("removeFile");
+
+      // --- File upload display ---
+      if (fileInput) {
+        fileInput.addEventListener("change", function () {
+          if (fileInput.files.length > 0) {
+            const file = fileInput.files[0];
+            fileNameEl.textContent = file.name;
+            const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+            fileSizeEl.textContent = sizeMB + " MB";
+            uploadBox.style.display = "none";
+            filePreview.style.display = "flex";
+          }
+        });
+      }
+
+      if (removeFile) {
+        removeFile.addEventListener("click", function () {
+          fileInput.value = "";
+          uploadBox.style.display = "flex";
+          filePreview.style.display = "none";
+        });
+      }
+
+      // --- Generate quiz ---
+      if (!generateBtn) return;
+
+      generateBtn.addEventListener("click", function () {
+        const formData = new FormData();
+        const csrfInput = document.querySelector("[name=csrfmiddlewaretoken]");
+
+        // Get text
+        const textArea = document.getElementById("inputText");
+        if (textArea && textArea.value.trim() !== "") {
+          formData.append("text", textArea.value.trim());
+        }
+
+        // Get file
+        if (fileInput && fileInput.files.length > 0) {
+          formData.append("file", fileInput.files[0]);
+        }
+
+        // Nothing provided
+        if (![...formData.keys()].length) {
+          if (textArea) {
+            textArea.style.borderColor = '#ff006e';
+            textArea.style.boxShadow = '0 0 20px rgba(255, 0, 110, 0.15)';
+            setTimeout(() => {
+              textArea.style.borderColor = '';
+              textArea.style.boxShadow = '';
+            }, 1000);
+          }
+          return;
+        }
+
+        if (!csrfInput) {
+          console.error("CSRF token not found");
+          return;
+        }
+
+        // Show loading overlay
+        if (overlay) overlay.style.display = "flex";
+
+        fetch("/generate-quiz/", {
+          method: "POST",
+          headers: { "X-CSRFToken": csrfInput.value },
+          body: formData,
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (!data || !data.questions || data.questions.length === 0) {
+              if (overlay) overlay.style.display = "none";
+              alert("No quiz generated. Please enter text or upload a document.");
+              return;
+            }
+            localStorage.setItem("quizData", JSON.stringify(data.questions));
+            window.location.href = "/quiz/";
+          })
+          .catch((err) => {
+            console.error("Error:", err);
+            if (overlay) overlay.style.display = "none";
+            alert("Error generating quiz. Please try again.");
+          });
+      });
+    });
+  </script>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>INFORMATION</h4>
+            <a href="#">Our Plans</a>
+            <a href="#">Help Center</a>
+            <a href="#">Contact</a>
+          </div>
+          <div class="footer-col">
+            <h4>LEGAL</h4>
+            <a href="#">Terms of Use</a>
+            <a href="#">Privacy Policy</a>
+          </div>
+        </div>
+        <div class="footer-logo">
+          <span class="footer-name">QuickLearn</span>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <span>© 2026 QuickLearn. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+</main>
+{% endblock %}

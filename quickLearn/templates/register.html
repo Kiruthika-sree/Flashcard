@@ -1,0 +1,75 @@
+{% extends 'base.html' %} {% block content %}
+<div
+  class="container"
+  style="
+    background: rgb(202, 43, 226);
+    width: 350px;
+    margin: 80px auto;
+    padding: 50px;
+    border-radius: 30px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    font-family: Arial;
+    height: 350px;
+  "
+>
+  <h2 style="text-align: center">Create New Account</h2>
+  <div
+    class="form"
+    style="flex: 3; padding: 10px 10px; border-radius: 5px; border: none"
+  >
+    <form method="POST">
+      {% csrf_token %}
+
+      <label>Full Name</label>
+      <input type="text" name="name" placeholder="Enter your name" required />
+      <br />
+      <br />
+      <label>Email Address</label>
+      <input
+        type="email"
+        name="email"
+        placeholder="Enter your email"
+        required
+      />
+      <br />
+      <br />
+      <label>Password</label>
+      <input
+        type="password"
+        name="password"
+        placeholder="Enter password"
+        required
+      /><br /><br />
+      <button
+        class="btn"
+        style="
+          width: 100%;
+          padding: 10px;
+          margin-top: 10px;
+          background: #ff009d;
+          color: white;
+          border: none;
+          border-radius: 5px;
+          cursor: pointer;
+        "
+      >
+        Register
+      </button>
+    </form>
+
+    <a
+      class="link"
+      href="{% url 'login' %}"
+      style="
+        display: block;
+        text-align: center;
+        margin-top: 10px;
+        color: #090708;
+      "
+    >
+      <br />
+      Already have an account? Login
+    </a>
+  </div>
+</div>
+{% endblock %}

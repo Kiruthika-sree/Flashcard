@@ -1,0 +1,77 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background:white;
+}
+
+header {
+    background: white;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+    margin: 0;
+}
+
+.hero {
+    text-align: center;
+    padding: 50px 20px;
+    background: white;
+    color: black;
+    
+}
+.hero h1{
+    background-color: white;
+}
+.hero-buttons .btn {
+    margin: 10px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background: white;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.features {
+    display: flex;
+    gap: 20px;
+    padding: 30px;
+    justify-content: center;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    width: 250px;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.tools {
+    padding: 30px;
+}
+
+.tool-card {
+    background: white;
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 600px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+.image{
+    width:300px;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
